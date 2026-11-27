@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои задачи{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Мои задачи</h1>
+    <a href="{% url 'tasks:create' %}" class="btn btn-primary">+ Создать задачу</a>
+</div>
+
+<form method="get" class="filter-form">
+    <label>Фильтр по статусу:
+        <select name="status" onchange="this.form.submit()">
+            <option value="" {% if not current_status %}selected{% endif %}>Все</option>
+            {% for code, name in status_choices %}
+                <option value="{{ code }}" {% if current_status == code %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+    </label>
+</form>
+
+{% if tasks %}
+    <ul class="task-list">
+        {% for task in tasks %}
+            <li class="task-card">
+                <div class="task-main">
+                    <h3><a href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a></h3>
+                    <span class="badge status-{{ task.status }}">{{ task.get_status_display_name }}</span>
+                </div>
+                <div class="task-meta">
+                    <small>Создано: {{ task.created_at|date:"d.m.Y H:i" }}</small>
+                    <div class="task-actions">
+                        <a href="{% url 'tasks:detail' task.pk %}" class="btn btn-small">Открыть</a>
+                        <a href="{% url 'tasks:update' task.pk %}" class="btn btn-small btn-secondary">Изменить</a>
+                    </div>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+
+    {% if is_paginated %}
+        <nav class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{{ qs_status }}">← Назад</a>
+            {% endif %}
+            <span>Страница {{ page_obj.number }} из {{ paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{{ qs_status }}">Вперёд →</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="empty">
+        <p>Задач пока нет. <a href="{% url 'tasks:create' %}">Создайте первую!</a></p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление задачи{% endblock %}
+
+{% block content %}
+<div class="confirm-box">
+    <h1>Удалить задачу?</h1>
+    <p>Вы действительно хотите удалить задачу <strong>«{{ object.title }}»</strong>?</p>
+    <p class="muted">Это действие нельзя отменить.</p>
+
+    <form method="post" class="form-actions">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'tasks:detail' object.pk %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}
