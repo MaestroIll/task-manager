@@ -13,6 +13,7 @@
 
 ```bash
 python -m venv venv
+pip install django
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python manage.py migrate
